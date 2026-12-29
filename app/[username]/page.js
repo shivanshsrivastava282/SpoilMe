@@ -3,6 +3,7 @@ import PaymentPage from '@/components/PaymentPage'
 import { notFound } from 'next/navigation'
 import connectDB from '@/db/connectDb'
 import User from '@/models/User'
+import { Suspense } from 'react'
 
 const Username = async({params}) => {
     const {username}=await params
@@ -19,7 +20,9 @@ const Username = async({params}) => {
 
   return (
     <>
-     <PaymentPage username={username} />
+       <Suspense fallback={null}>
+        <PaymentPage username={username} />
+       </Suspense>
     </>
   )
 }
