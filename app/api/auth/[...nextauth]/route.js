@@ -1,7 +1,7 @@
 import NextAuth from 'next-auth'
 // import AppleProvider from 'next-auth/providers/apple'
 // import FacebookProvider from 'next-auth/providers/facebook'
-// import GoogleProvider from 'next-auth/providers/google'
+import GoogleProvider from 'next-auth/providers/google'
 // import EmailProvider from 'next-auth/providers/email'
 import GitHubProvider from "next-auth/providers/github";
 import mongoose from 'mongoose';
@@ -38,7 +38,7 @@ export const authoptions = NextAuth({
   ],
   callbacks: {
     async signIn({ user, account }) {
-      if (account.provider === "github") {
+      if (account.provider === "github" || account.provider === "google") {
         await connectDB();
         const userEmail = user.email;
         const currentUser = await User.findOne({ email: userEmail });
